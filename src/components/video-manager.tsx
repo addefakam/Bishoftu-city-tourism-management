@@ -81,7 +81,14 @@ export function VideoManager() {
             </div>
             {id && (
               <div className="aspect-video max-w-md overflow-hidden rounded-xl border">
-                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="Video preview" className="h-full w-full object-cover" />
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`}
+                  title="Video preview"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
               </div>
             )}
             <Button onClick={save} disabled={saving || invalid} className="gap-2">
