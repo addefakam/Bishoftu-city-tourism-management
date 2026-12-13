@@ -125,10 +125,9 @@ export interface VideoSettings {
 
 // Set url here to ship a default video that does not depend on the
 // database (useful on serverless hosts where SQLite writes don't persist).
-// Built-in homepage video, embedded and played on the site with no admin
-// step needed. "Magaalaa Bishooftuu — Bishoftu City, the center of Culture
-// and Tourism". Change this link to show a different YouTube video.
-export const DEFAULT_VIDEO_URL = 'https://www.youtube.com/watch?v=jI0jCCeEiAs'
+// The built-in homepage videos live in src/data/videos.ts. This optional
+// admin-set video is shown first, in addition to that list.
+export const DEFAULT_VIDEO_URL = ''
 
 export const VIDEO_DEFAULTS: VideoSettings = {
   url: DEFAULT_VIDEO_URL,

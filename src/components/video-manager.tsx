@@ -45,7 +45,7 @@ export function VideoManager() {
       const data = await res.json().catch(() => null)
       if (!res.ok) throw new Error(data?.error || `Save failed (${res.status})`)
       setSaved(true)
-      toast({ title: 'Video saved', description: v.url ? 'The homepage now shows this video.' : 'The video section is hidden.' })
+      toast({ title: 'Video saved', description: v.url ? 'This video now plays first on the homepage.' : 'The homepage shows the built-in video list.' })
     } catch (e) {
       toast({ title: 'Could not save video', description: e instanceof Error ? e.message : 'Unknown error', variant: 'destructive' })
     } finally {
@@ -59,7 +59,7 @@ export function VideoManager() {
         <CardTitle className="flex items-center gap-2 text-lg">
           <Youtube className="h-5 w-5 text-rose-600" /> Homepage Video
         </CardTitle>
-        <CardDescription>Paste a YouTube link (or YouTube&apos;s Share → Embed code) to play it in the &quot;Watch Bishoftu&quot; section. The homepage already plays a built-in Bishoftu video, so saving here is optional and only needed to change it.</CardDescription>
+        <CardDescription>Paste a YouTube link (or YouTube&apos;s Share → Embed code) to play it in the &quot;Watch Bishoftu&quot; section. The homepage already shows a list of Bishoftu videos (src/data/videos.ts); a video saved here is added first. Saving is optional.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
@@ -93,7 +93,7 @@ export function VideoManager() {
             )}
             <Button onClick={save} disabled={saving || invalid} className="gap-2">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : saved ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
-              {saved ? 'Saved' : 'Use a different video'}
+              {saved ? 'Saved' : 'Add this video'}
             </Button>
           </>
         )}
