@@ -13,6 +13,7 @@ import { getAllUsers, type User as AuthUser } from '@/lib/auth'
 import { GmsConnectionSettings } from '@/components/gms-connection-settings'
 import { SiteImageManager } from '@/components/site-image-manager'
 import { FooterManager } from '@/components/footer-manager'
+import { VideoManager } from '@/components/video-manager'
 import { Globe, ExternalLink, Loader2, Image as ImageIcon, Clock, Plus, Trash2 } from 'lucide-react'
 import { compressToDataUrl } from '@/lib/image-utils'
 import { useToast } from '@/hooks/use-toast'
@@ -542,6 +543,9 @@ export function TourismAdminDashboard() {
 
       {/* GMS Integration Settings */}
       <GmsConnectionSettings />
+
+      {/* Homepage YouTube video ("Watch Bishoftu") */}
+      <VideoManager />
 
       {/* Site Image Management — replace hardcoded photos */}
       <SiteImageManager />

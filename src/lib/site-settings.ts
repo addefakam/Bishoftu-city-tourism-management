@@ -112,3 +112,50 @@ export async function saveFooterSettings(value: FooterSettings): Promise<FooterS
   })
   return value
 }
+
+
+// ── Homepage video ("Watch Bishoftu") ────────────────────────────────
+
+export interface VideoSettings {
+  /** Any YouTube link (watch, youtu.be, shorts, embed) — empty hides the section */
+  url: string
+  title: string
+  caption: string
+}
+
+// Set url here to ship a default video that does not depend on the
+// database (useful on serverless hosts where SQLite writes don't persist).
+export const VIDEO_DEFAULTS: VideoSettings = {
+  url: '',
+  title: 'See Bishoftu in motion',
+  caption: 'Crater lakes, Irreecha at Lake Hora and lakeside life — a few minutes in Ethiopia\'s Lake City.',
+}
+
+const VIDEO_KEY = 'video'
+
+export async function getVideoSettings(): Promise<VideoSettings> {
+  if (!db.siteSetting) return VIDEO_DEFAULTS
+  try {
+    const row = await db.siteSetting.findUnique({ where: { key: VIDEO_KEY } })
+    if (!row) return VIDEO_DEFAULTS
+    const parsed = JSON.parse(row.value) as Partial<VideoSettings>
+    return { ...VIDEO_DEFAULTS, ...parsed }
+  } catch {
+    return VIDEO_DEFAULTS
+  }
+}
+
+export async function saveVideoSettings(value: VideoSettings): Promise<VideoSettings> {
+  if (!db.siteSetting) {
+    throw new Error(
+      "The server's Prisma client is out of date (SiteSetting model missing) — run \"npx prisma generate\" and restart."
+    )
+  }
+  const json = JSON.stringify(value)
+  await db.siteSetting.upsert({
+    where: { key: VIDEO_KEY },
+    update: { value: json },
+    create: { key: VIDEO_KEY, value: json },
+  })
+  return value
+}
