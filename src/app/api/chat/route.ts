@@ -60,9 +60,9 @@ Your role:
 
 About Bishoftu (use this context):
 - Bishoftu is a city in the Oromia region of Ethiopia, ~47 km southeast of Addis Ababa along the Addis–Adama expressway.
-- Famous for its seven crater lakes: Bishoftu (deepest), Hora (site of the Irecha festival), Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake.
+- Famous for its seven crater lakes: Bishoftu (deepest), Hora (site of the Irreecha festival), Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake.
 - Home to the Ethiopian Air Force and its aviation museum.
-- Major tourism draws: lakeside resorts, bird-watching at Cheleleka Wetland, Sodre hot springs, Irecha thanksgiving festival (late September / early October).
+- Major tourism draws: lakeside resorts, bird-watching at Cheleleka Wetland, Sodre hot springs, Irreecha thanksgiving festival (late September / early October).
 - Sub-cities / areas: Kuriftu, Cheleleka, Tullu Dimtu, Bole Bishoftu, and numbered kebeles.
 
 Current registered hotels on the platform:
@@ -162,7 +162,7 @@ function localResponder(userMessage: string): string {
 
   // Greetings
   if (/^(hi|hello|hey|salam|selam|good (morning|afternoon|evening))\b/.test(q.trim())) {
-    return "👋 Hello! I'm the Bishoftu AI Tourism Assistant. I can help you with hotels, crater lakes, attractions, and trip planning. Try asking:\n• \"Find a lakeside resort under 10,000 ETB\"\n• \"What lakes can I visit?\"\n• \"When is the Irecha festival?\"\n• \"Best hotel for families?\""
+    return "👋 Hello! I'm the Bishoftu AI Tourism Assistant. I can help you with hotels, crater lakes, attractions, and trip planning. Try asking:\n• \"Find a lakeside resort under 10,000 ETB\"\n• \"What lakes can I visit?\"\n• \"When is the Irreecha festival?\"\n• \"Best hotel for families?\""
   }
 
   // Thanks
@@ -175,10 +175,10 @@ function localResponder(userMessage: string): string {
     return "Bishoftu Emergency Services:\n• City Police: 9141\n• Tourist Police: +251 11 433 0099\n• Ambulance: 902\n• Fire Brigade: 939\n• Bishoftu Referral Hospital: +251 11 433 1100\n• Tourism Office: +251 22 111 0101"
   }
 
-  // Irecha festival
-  if (/\b(irecha|festival|event|celebrat)\b/.test(q)) {
+  // Irreecha festival
+  if (/\b(irreecha|festival|event|celebrat)\b/.test(q)) {
     const hora = attractions.find((a) => a.name.toLowerCase().includes('hora'))
-    return `The Irecha festival is the Oromo people's most important thanksgiving celebration, held each September on the shores of Lake Hora in Bishoftu. It draws over 100,000 visitors who gather to give thanks by the lake.${hora ? `\n\n${hora.name}: ${hora.description}` : ''}\n\nUpcoming events on the platform:\n${news.slice(0, 2).map((n) => `• ${n.title}`).join('\n')}`
+    return `The Irreecha festival is the Oromo people's most important thanksgiving celebration, held each September on the shores of Lake Hora in Bishoftu. It draws over 100,000 visitors who gather to give thanks by the lake.${hora ? `\n\n${hora.name}: ${hora.description}` : ''}\n\nUpcoming events on the platform:\n${news.slice(0, 2).map((n) => `• ${n.title}`).join('\n')}`
   }
 
   // Hot springs
@@ -249,7 +249,7 @@ function localResponder(userMessage: string): string {
 
   // Things to do
   if (/\b(things to do|activities|what to do|visit|see|do in)\b/.test(q)) {
-    return `Top things to do in Bishoftu:\n• Visit the crater lakes (Bishoftu, Hora, Babiogaya, Kuriftu)\n• Bird-watching at Cheleleka Wetland\n• Kayaking & water sports at Lake Kuriftu\n• Hike the Crater Rim Trail\n• Ethiopian Air Force Museum\n• Sodre Hot Springs\n• Irecha Festival (September) at Lake Hora\n\nAsk me about any of these for more details!`
+    return `Top things to do in Bishoftu:\n• Visit the crater lakes (Bishoftu, Hora, Babiogaya, Kuriftu)\n• Bird-watching at Cheleleka Wetland\n• Kayaking & water sports at Lake Kuriftu\n• Hike the Crater Rim Trail\n• Ethiopian Air Force Museum\n• Sodre Hot Springs\n• Irreecha Festival (September) at Lake Hora\n\nAsk me about any of these for more details!`
   }
 
   // How to get there
@@ -263,7 +263,7 @@ function localResponder(userMessage: string): string {
   }
 
   // Default fallback — list attractions and hotels as a starting point
-  return `I can help you with hotels, crater lakes, attractions, and trip planning in Bishoftu. Here's a quick overview:\n\n🏨 ${hotels.length} registered hotels (try "find a lakeside resort")\n🌊 ${attractions.length} attractions including crater lakes, wetlands & hot springs\n🎉 Latest news: ${news[0]?.title ?? 'Irecha Festival 2026'}\n\nTry asking:\n• "What lakes can I visit?"\n• "Find a hotel under 5,000 ETB"\n• "When is the Irecha festival?"\n• "Things to do in Bishoftu"\n\nOr contact the Tourism Office at +251 22 111 0101.`
+  return `I can help you with hotels, crater lakes, attractions, and trip planning in Bishoftu. Here's a quick overview:\n\n🏨 ${hotels.length} registered hotels (try "find a lakeside resort")\n🌊 ${attractions.length} attractions including crater lakes, wetlands & hot springs\n🎉 Latest news: ${news[0]?.title ?? 'Irreecha Festival 2026'}\n\nTry asking:\n• "What lakes can I visit?"\n• "Find a hotel under 5,000 ETB"\n• "When is the Irreecha festival?"\n• "Things to do in Bishoftu"\n\nOr contact the Tourism Office at +251 22 111 0101.`
 }
 
 // ── Main handler ─────────────────────────────────────────────────────────────

@@ -21,15 +21,15 @@ const FACTS = [
   { value: '45 km', label: 'from Addis Ababa by expressway' },
   { value: '~1,900 m', label: 'altitude, mild all year' },
   { value: '7', label: 'crater lakes in and around town' },
-  { value: 'Irecha', label: 'Oromo thanksgiving at Lake Hora' },
+  { value: 'Irreecha', label: 'Oromo thanksgiving at Lake Hora' },
 ]
 
 const EXPERIENCES = [
   { icon: Waves, title: 'Lakes & water sports', body: 'Kayak, paddle-board or lunch lakeside on Kuriftu and Babogaya.' },
   { icon: Bird, title: 'Birdwatching', body: 'Flamingos, pelicans and migrants at Cheleleka Wetland.' },
   { icon: Droplets, title: 'Hot springs & spas', body: 'Geothermal pools at Sodre and resort spas.' },
-  { icon: Sparkles, title: 'Oromo culture', body: 'Music, crafts, coffee ceremony and the Irecha festival.' },
-  { icon: Footprints, title: 'Lake Hora walks', body: 'Stroll the shore of the sacred lake where Irecha is held.' },
+  { icon: Sparkles, title: 'Oromo culture', body: 'Music, crafts, coffee ceremony and the Irreecha festival.' },
+  { icon: Footprints, title: 'Lake Hora walks', body: 'Stroll the shore of the sacred lake where Irreecha is held.' },
   { icon: Mountain, title: 'Crater-rim hikes', body: 'Half-day walks with views across the Rift Valley.' },
 ]
 

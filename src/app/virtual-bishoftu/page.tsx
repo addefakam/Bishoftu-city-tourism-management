@@ -51,11 +51,11 @@ const VIRTUAL_TOURS: VirtualTour[] = [
     id: 'lake-hora',
     name: 'Lake Hora',
     category: 'Cultural & Festival',
-    description: 'The spiritual heart of the Oromo Irecha thanksgiving festival. Grassy shores, calm waters, and deep cultural significance. Hosts 100,000+ visitors each September.',
+    description: 'The spiritual heart of the Oromo Irreecha thanksgiving festival. Grassy shores, calm waters, and deep cultural significance. Hosts 100,000+ visitors each September.',
     image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
     tourUrl: 'https://www.google.com/maps/@8.7489,39.0276,15a,75y,180t/data=!3m1!1e3',
-    highlights: ['Irecha festival site', 'Oromo cultural heart', 'Grassy picnic shores', 'Guided cultural tours'],
-    bestTime: 'Sep (Irecha) or Oct–Mar',
+    highlights: ['Irreecha festival site', 'Oromo cultural heart', 'Grassy picnic shores', 'Guided cultural tours'],
+    bestTime: 'Sep (Irreecha) or Oct–Mar',
     duration: '2-3 hours',
   },
   {
@@ -106,14 +106,14 @@ const VIRTUAL_TOURS: VirtualTour[] = [
 
 const GALLERY_IMAGES = [
   { src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80', alt: 'Crater lake panorama', label: 'Lake Bishoftu — deepest crater' },
-  { src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80', alt: 'Lake Hora misty morning', label: 'Lake Hora — Irecha grounds' },
+  { src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80', alt: 'Lake Hora misty morning', label: 'Lake Hora — Irreecha grounds' },
   { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', alt: 'Babiogaya turquoise water', label: 'Lake Babiogaya — twin crater' },
   { src: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80', alt: 'Cheleleka flamingos', label: 'Cheleleka Wetland — flamingos' },
   { src: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80', alt: 'Sodre hot springs steam', label: 'Sodre Hot Springs' },
   { src: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80', alt: 'Lakeside resort pool', label: 'Bishoftu Resort Lodge' },
   { src: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80', alt: 'Kuriftu Resort beach', label: 'Kuriftu Resort & Spa' },
   { src: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80', alt: 'Crater rim trail hike', label: 'Crater Rim Trail' },
-  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=800', alt: 'Irecha festival celebrations (Wikimedia Commons)', label: 'Lake Hora — Irecha festival' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=800', alt: 'Irreecha festival celebrations (Wikimedia Commons)', label: 'Lake Hora — Irreecha festival' },
   { src: 'https://images.unsplash.com/photo-1545569310-f8c1c9d6e7b6?auto=format&fit=crop&w=800&q=80', alt: 'St. Gabriel Church', label: 'St. Gabriel Church' },
   { src: 'https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?auto=format&fit=crop&w=800&q=80', alt: 'Bishoftu street scene', label: 'Bishoftu City Center' },
 ]
@@ -121,7 +121,7 @@ const GALLERY_IMAGES = [
 const FESTIVAL_CALENDAR = [
   {
     month: 'September',
-    name: 'Irecha Festival',
+    name: 'Irreecha Festival',
     description: 'The Oromo people\'s most important thanksgiving celebration, held on the shores of Lake Hora. Over 100,000 gather in white, carrying flowers and grass to give thanks.',
     location: 'Lake Hora',
     icon: Sparkles,
@@ -162,7 +162,7 @@ const TRAVEL_GUIDE = [
   {
     icon: Sun,
     title: 'Best Time to Visit',
-    content: 'October to March is the dry season — sunny, pleasant (18-25°C), and ideal for hiking, bird-watching, and lake activities. September brings the Irecha festival but can be rainy. April–May is the long rainy season.',
+    content: 'October to March is the dry season — sunny, pleasant (18-25°C), and ideal for hiking, bird-watching, and lake activities. September brings the Irreecha festival but can be rainy. April–May is the long rainy season.',
   },
   {
     icon: Backpack,
@@ -177,7 +177,7 @@ const TRAVEL_GUIDE = [
   {
     icon: Clock,
     title: 'Suggested Itinerary',
-    content: 'Day 1: Arrive, check into a lakeside resort, sunset at Lake Babiogaya. Day 2: Morning bird-watching at Cheleleka, afternoon kayaking at Lake Kuriftu. Day 3: Crater Rim Trail hike, then a lakeshore walk at Lake Hora, home of the Irecha festival.',
+    content: 'Day 1: Arrive, check into a lakeside resort, sunset at Lake Babiogaya. Day 2: Morning bird-watching at Cheleleka, afternoon kayaking at Lake Kuriftu. Day 3: Crater Rim Trail hike, then a lakeshore walk at Lake Hora, home of the Irreecha festival.',
   },
   {
     icon: Coffee,
@@ -242,7 +242,7 @@ export default function VirtualBishoftuPage() {
               See Bishoftu <span className="text-amber-300">Before You Arrive</span>
             </h1>
             <p className="mt-4 text-lg sm:text-xl text-white/90 max-w-2xl leading-relaxed">
-              Explore seven crater lakes, the Irecha festival grounds, hot springs, and lakeside resorts through immersive 360° tours, photo galleries, and interactive guides — your preview of Oromia&apos;s Lake City.
+              Explore seven crater lakes, the Irreecha festival grounds, hot springs, and lakeside resorts through immersive 360° tours, photo galleries, and interactive guides — your preview of Oromia&apos;s Lake City.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="gap-2 bg-amber-500 hover:bg-amber-600 text-white">
@@ -282,7 +282,7 @@ export default function VirtualBishoftuPage() {
             Just 47 km from Addis Ababa, Bishoftu is Ethiopia&apos;s most accessible lake resort destination. Born from volcanic eruptions thousands of years ago, its seven crater lakes — Bishoftu, Hora, Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake — each have their own character, color, and story.
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Whether you come for the Irecha thanksgiving festival, the bird-watching at Cheleleka Wetland, a weekend at a lakeside resort, or a hike along the crater rim trail, this virtual tour is your first step. Explore the lakes, feel the culture, and plan your visit — all from your screen.
+            Whether you come for the Irreecha thanksgiving festival, the bird-watching at Cheleleka Wetland, a weekend at a lakeside resort, or a hike along the crater rim trail, this virtual tour is your first step. Explore the lakes, feel the culture, and plan your visit — all from your screen.
           </p>
         </div>
       </section>

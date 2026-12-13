@@ -55,7 +55,7 @@
     {
       "id": "cmvyatfhd0002q151h0eo0k5i",
       "name": "Bishoftu Resort Lodge",
-      "description": "Established family-friendly resort with lush gardens, hot-spring-fed pools, and a spa. Walking distance to Lake Hora and the Irecha festival grounds.",
+      "description": "Established family-friendly resort with lush gardens, hot-spring-fed pools, and a spa. Walking distance to Lake Hora and the Irreecha festival grounds.",
       "starRating": 4,
       "type": "resort",
       "subCity": "Tullu Dimtu",
@@ -195,8 +195,8 @@
     },
     {
       "id": "cmvyatfhp000gq1515rtsk3v7",
-      "name": "Lake Hora & Irecha",
-      "description": "The sacred crater lake at the heart of Bishoftu. Each year at the end of the rains, the Oromo gather on its shore with fresh grass and flowers for Irecha, the great thanksgiving festival. The rest of the year it is a peaceful spot for a lakeside walk.",
+      "name": "Lake Hora & Irreecha",
+      "description": "The sacred crater lake at the heart of Bishoftu. Each year at the end of the rains, the Oromo gather on its shore with fresh grass and flowers for Irreecha, the great thanksgiving festival. The rest of the year it is a peaceful spot for a lakeside walk.",
       "category": "festival",
       "subCity": "Lake Hora",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=1600",
@@ -226,7 +226,7 @@
     {
       "id": "cmvyatfhl000bq151e8i6rtpn",
       "name": "Lake Hora",
-      "description": "Site of the annual Irecha thanksgiving festival — the Oromo people’s most important cultural celebration, held each September on the lake’s grassy shore.",
+      "description": "Site of the annual Irreecha thanksgiving festival — the Oromo people’s most important cultural celebration, held each September on the lake’s grassy shore.",
       "category": "lake",
       "subCity": "Tullu Dimtu",
       "imageUrl": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
@@ -267,8 +267,8 @@
   "news": [
     {
       "id": "cmvyatfhs000jq151fyoora99",
-      "title": "Irecha Festival 2026 — Lake Hora",
-      "excerpt": "Bishoftu prepares to welcome over 100,000 visitors for this year’s Irecha thanksgiving celebration on the shores of Lake Hora.",
+      "title": "Irreecha Festival 2026 — Lake Hora",
+      "excerpt": "Bishoftu prepares to welcome over 100,000 visitors for this year’s Irreecha thanksgiving celebration on the shores of Lake Hora.",
       "content": null,
       "hotelName": "Bishoftu Tourism Office",
       "publishedAt": "2026-10-12T00:00:00.000Z"

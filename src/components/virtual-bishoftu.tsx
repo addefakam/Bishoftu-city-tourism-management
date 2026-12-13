@@ -42,7 +42,7 @@ export function VirtualBishoftuSection() {
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3">
                 <div className="text-white">
                   <p className="text-xs uppercase tracking-wider text-white/80">Featured destination</p>
-                  <p className="text-xl font-semibold">Lake Hora — Irecha Festival Ground</p>
+                  <p className="text-xl font-semibold">Lake Hora — Irreecha Festival Ground</p>
                 </div>
                 <Button asChild size="sm" variant="secondary" className="gap-1.5 shrink-0">
                   <Link href="/virtual-bishoftu">
@@ -79,7 +79,7 @@ export function VirtualBishoftuSection() {
                   <Mountain className="h-3.5 w-3.5 text-primary" /> Crater Rim Trail
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
-                  <CalendarDays className="h-3.5 w-3.5 text-primary" /> Irecha Festival
+                  <CalendarDays className="h-3.5 w-3.5 text-primary" /> Irreecha Festival
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
                   <ImageIcon className="h-3.5 w-3.5 text-primary" /> Photo Gallery
