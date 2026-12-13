@@ -65,7 +65,7 @@ export function DiscoverSection() {
               Seven lakes, one easy escape
             </h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Bishoftu (also known as Debre Zeit) sits on a ring of volcanic crater lakes at the edge of the
+              Bishoftu sits on a ring of volcanic crater lakes at the edge of the
               Great Rift Valley. Come for a lakeside weekend, stay for the birdlife, hot springs and Oromo culture.
             </p>
           </div>

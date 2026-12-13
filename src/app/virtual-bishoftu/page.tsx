@@ -279,7 +279,7 @@ export default function VirtualBishoftuPage() {
             Seven Crater Lakes. One Unforgettable City.
           </h2>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            Just 47 km from Addis Ababa, Bishoftu (formerly Debre Zeit) is Ethiopia&apos;s most accessible lake resort destination. Born from volcanic eruptions thousands of years ago, its seven crater lakes — Bishoftu, Hora, Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake — each have their own character, color, and story.
+            Just 47 km from Addis Ababa, Bishoftu is Ethiopia&apos;s most accessible lake resort destination. Born from volcanic eruptions thousands of years ago, its seven crater lakes — Bishoftu, Hora, Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake — each have their own character, color, and story.
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
             Whether you come for the Irecha thanksgiving festival, the bird-watching at Cheleleka Wetland, a weekend at a lakeside resort, or a hike along the crater rim trail, this virtual tour is your first step. Explore the lakes, feel the culture, and plan your visit — all from your screen.
