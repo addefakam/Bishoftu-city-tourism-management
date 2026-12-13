@@ -97,7 +97,7 @@ export function AboutSection() {
                   </div>
                 </dl>
                 <Button asChild variant="secondary" className="mt-6 w-full gap-2">
-                  <Link href="#contact">Contact Us</Link>
+                  <Link href="/#contact">Contact Us</Link>
                 </Button>
               </div>
             </CardContent>

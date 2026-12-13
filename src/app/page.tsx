@@ -2,15 +2,17 @@
 
 import { SiteHeader } from '@/components/site-header'
 import { HeroSection } from '@/components/hero-section'
-import { CityOverviewSection } from '@/components/city-overview'
-import { WhyBishoftuSection } from '@/components/why-bishoftu'
+import { DiscoverSection } from '@/components/discover-section'
 import { FeaturedHotelsSection } from '@/components/featured-hotels'
+import { LiveRoomsSection } from '@/components/live-rooms-section'
+import { EventsSection } from '@/components/events-section'
+import { ItinerariesSection } from '@/components/itineraries-section'
 import { VirtualBishoftuSection } from '@/components/virtual-bishoftu'
-import { FeaturedAttractionsSection } from '@/components/featured-attractions'
-import { ThingsToDoSection } from '@/components/things-to-do'
+import { PlanTripSection } from '@/components/plan-trip-section'
 import { NewsSection } from '@/components/news-section'
 import { AboutSection } from '@/components/about-section'
 import { EmergencyServicesSection } from '@/components/emergency-services'
+import { PromoBand } from '@/components/promo-band'
 import { SiteFooter } from '@/components/site-footer'
 import { AiChatWidget } from '@/components/ai-chat-widget'
 import { DashboardRouter } from '@/components/dashboards/dashboard-router'
@@ -29,15 +31,17 @@ export default function Home() {
         ) : (
           <>
             <HeroSection />
-            <CityOverviewSection />
-            <WhyBishoftuSection />
+            <DiscoverSection />
             <FeaturedHotelsSection />
+            <LiveRoomsSection />
+            <EventsSection />
+            <ItinerariesSection />
             <VirtualBishoftuSection />
-            <FeaturedAttractionsSection />
-            <ThingsToDoSection />
+            <PlanTripSection />
+            <EmergencyServicesSection />
             <NewsSection />
             <AboutSection />
-            <EmergencyServicesSection />
+            <PromoBand />
           </>
         )}
       </main>
