@@ -33,7 +33,7 @@ async function main() {
     },
     {
       name: 'Bishoftu Resort Lodge',
-      description: 'Established family-friendly resort with lush gardens, hot-spring-fed pools, and a spa. Walking distance to Lake Hora and the Irecha festival grounds.',
+      description: 'Established family-friendly resort with lush gardens, hot-spring-fed pools, and a spa. Walking distance to Lake Hora and the Irreecha festival grounds.',
       starRating: 4, type: 'resort', subCity: 'Tullu Dimtu',
       address: 'Near Lake Hora, Bishoftu', pricePerNight: 8500,
       totalRooms: 64, occupiedRooms: 38, featured: true,
@@ -118,7 +118,7 @@ async function main() {
     },
     {
       name: 'Lake Hora',
-      description: 'Site of the annual Irecha thanksgiving festival — the Oromo people’s most important cultural celebration, held each September on the lake’s grassy shore.',
+      description: 'Site of the annual Irreecha thanksgiving festival — the Oromo people’s most important cultural celebration, held each September on the lake’s grassy shore.',
       category: 'lake', subCity: 'Tullu Dimtu', featured: true,
       imageUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
     },
@@ -172,8 +172,8 @@ async function main() {
   console.log('Seeding news…')
   const news = [
     {
-      title: 'Irecha Festival 2026 — Lake Hora',
-      excerpt: 'Bishoftu prepares to welcome over 100,000 visitors for this year’s Irecha thanksgiving celebration on the shores of Lake Hora.',
+      title: 'Irreecha Festival 2026 — Lake Hora',
+      excerpt: 'Bishoftu prepares to welcome over 100,000 visitors for this year’s Irreecha thanksgiving celebration on the shores of Lake Hora.',
       hotelName: 'Bishoftu Tourism Office',
       publishedAt: new Date('2026-10-12'),
     },

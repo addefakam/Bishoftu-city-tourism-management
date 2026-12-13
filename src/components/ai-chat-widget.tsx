@@ -9,7 +9,7 @@ import type { ChatMessage } from '@/lib/types'
 const QUICK_PROMPTS = [
   'Find a lakeside resort under 10,000 ETB',
   'What is there to do in Bishoftu?',
-  'When is the Irecha festival?',
+  'When is the Irreecha festival?',
   'Best hotel for families with kids?',
 ]
 

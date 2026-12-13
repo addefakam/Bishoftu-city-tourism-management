@@ -9,7 +9,12 @@ import { useLiveRooms } from '@/hooks/use-live-rooms'
 
 // Default carousel images — used until /api/carousel-settings answers, or
 // if the tourism admin has not configured any.
+// Irreecha at Lake Hora always leads the carousel (Wikimedia Commons, credited below).
+const IRREECHA_IMAGE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=1920'
+const IRREECHA_CREDIT = 'https://commons.wikimedia.org/wiki/File:Irreecha_Festival.jpg'
+
 const DEFAULT_IMAGES = [
+  IRREECHA_IMAGE,
   'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80',
   'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=80',
   'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80',
@@ -51,7 +56,9 @@ export function HeroSection() {
       .then((r) => r.json())
       .then((data) => {
         const settings = data.data
-        if (settings?.images?.length > 0) setCarouselImages(settings.images)
+        if (settings?.images?.length > 0) {
+          setCarouselImages([IRREECHA_IMAGE, ...settings.images.filter((u: string) => u !== IRREECHA_IMAGE)])
+        }
         if (settings?.interval) setIntervalSec(settings.interval)
       })
       .catch(() => {})
@@ -109,6 +116,17 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 to-transparent" />
       </div>
 
+      {carouselImages[currentImage] === IRREECHA_IMAGE && (
+        <a
+          href={IRREECHA_CREDIT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-3 top-3 z-20 rounded-full bg-black/40 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur hover:text-white"
+        >
+          Irreecha at Lake Hora · Photo: Wikimedia Commons
+        </a>
+      )}
+
       {carouselImages.length > 1 && (
         <>
           <button
@@ -137,7 +155,7 @@ export function HeroSection() {
             Ethiopia&apos;s <em className="font-normal text-amber-300">Lake City</em>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-            Volcanic crater lakes, the great Irecha thanksgiving and lakeside resorts, all an hour from
+            Volcanic crater lakes, the great Irreecha thanksgiving and lakeside resorts, all an hour from
             Addis Ababa and Bole International Airport.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

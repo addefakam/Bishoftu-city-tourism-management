@@ -17,7 +17,7 @@ const ITINERARIES = [
   {
     length: '3+ days',
     title: 'Culture & nature',
-    stops: ['Time your visit with Irecha or Meskel', 'Kayak Lake Bishoftu', 'Soak at Sodre hot springs', 'Traditional Oromo dinner and coffee ceremony'],
+    stops: ['Time your visit with Irreecha or Meskel', 'Kayak Lake Bishoftu', 'Soak at Sodre hot springs', 'Traditional Oromo dinner and coffee ceremony'],
   },
 ]
 
