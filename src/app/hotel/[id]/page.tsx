@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { hotelWebsiteUrl } from '@/lib/hotel-links'
 
 interface Room {
   id: string
@@ -117,7 +118,7 @@ export default function HotelDetailPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-6">
       {/* Back button */}
       <Button asChild variant="ghost" className="gap-2 -ml-2">
-        <Link href="/#hotels"><ArrowLeft className="h-4 w-4" /> Back to Hotels</Link>
+        <Link href="/hotels"><ArrowLeft className="h-4 w-4" /> All hotels</Link>
       </Button>
 
       {/* Hero section */}
@@ -213,9 +214,9 @@ export default function HotelDetailPage() {
             )}
             {hotel.website && (
               <a
-                href={hotel.website.startsWith('http') ? hotel.website : `https://${hotel.website}`}
+                href={hotelWebsiteUrl(hotel.website, 'hotel_detail') ?? undefined}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="flex items-center gap-2 text-sm text-primary hover:underline"
               >
                 <Globe className="h-4 w-4 text-primary" />
@@ -228,20 +229,16 @@ export default function HotelDetailPage() {
               {hotel.address}, {hotel.subCity}
             </div>
             <div className="flex flex-col gap-2 pt-2">
-              {hotel.phone && (
+              {hotelWebsiteUrl(hotel.website) && (
                 <Button className="w-full gap-2" asChild>
-                  <a href={`tel:${hotel.phone}`}><Phone className="h-4 w-4" /> Call to Book</a>
+                  <a href={hotelWebsiteUrl(hotel.website, 'hotel_detail')!} target="_blank" rel="noopener">
+                    <Globe className="h-4 w-4" /> Book on hotel website <ExternalLink className="h-3 w-3" />
+                  </a>
                 </Button>
               )}
-              {hotel.website && (
-                <Button variant="outline" className="w-full gap-2" asChild>
-                  <a
-                    href={hotel.website.startsWith('http') ? hotel.website : `https://${hotel.website}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Globe className="h-4 w-4" /> Visit Website <ExternalLink className="h-3 w-3" />
-                  </a>
+              {hotel.phone && (
+                <Button variant={hotelWebsiteUrl(hotel.website) ? 'outline' : 'default'} className="w-full gap-2" asChild>
+                  <a href={`tel:${hotel.phone.replace(/\s+/g, '')}`}><Phone className="h-4 w-4" /> Call to book</a>
                 </Button>
               )}
             </div>

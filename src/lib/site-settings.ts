@@ -37,10 +37,10 @@ export interface FooterSettings {
 // The defaults mirror the original hardcoded footer in site-footer.tsx
 // so existing pages render identically until an admin edits the content.
 export const FOOTER_DEFAULTS: FooterSettings = {
-  brandName: 'Bishoftu Tourism',
-  brandTagline: 'Lake City · Oromia',
+  brandName: 'Visit Bishoftu',
+  brandTagline: "Ethiopia's Lake City",
   brandDescription:
-    'The complete, secure tourism & hospitality management solution for modern lakeside destinations. Streamline operations, delight guests, and ensure full compliance.',
+    'The official visitor guide to Bishoftu, Oromia, by the City Culture & Tourism Office: crater lakes, festivals, licensed hotels and live room availability.',
   hotelPortalTitle: 'Hotel Portal',
   hotelPortal: [
     { label: 'Hotel Login', href: '#' },
@@ -51,7 +51,7 @@ export const FOOTER_DEFAULTS: FooterSettings = {
   ],
   tourismPortalTitle: 'Tourism Portal',
   tourismPortal: [
-    { label: 'Virtual Bishoftu', href: '#virtual' },
+    { label: 'Virtual Bishoftu', href: '/virtual-bishoftu' },
     { label: 'Tourism Login', href: '#' },
     { label: 'Tourism Registration', href: '#' },
     { label: 'Police Login', href: '#' },

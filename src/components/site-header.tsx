@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
 import { Waves, Menu, X, ChevronDown, LogIn, UserPlus, Building2, Hotel as HotelIcon, Shield, User, LogOut, LayoutDashboard, Globe } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,11 +20,12 @@ import { useAuth, type UserRole } from '@/lib/auth'
 import { AuthModal } from '@/components/auth/auth-modal'
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#hotels', label: 'Hotels' },
-  { href: '#virtual', label: 'Virtual Bishoftu' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact Us' },
+  { href: '/#discover', label: 'Discover' },
+  { href: '/hotels', label: 'Where to Stay' },
+  { href: '/#live-rooms', label: 'Live Rooms' },
+  { href: '/#events', label: 'Festivals' },
+  { href: '/#plan', label: 'Plan Your Trip' },
+  { href: '/virtual-bishoftu', label: 'Virtual Tour' },
 ]
 
 const languages = [
@@ -50,7 +52,16 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
   const [authOpen, setAuthOpen] = useState(false)
-  const { user, logout, view, setView } = useAuth()
+  const { user, logout, view, setView: setAuthView } = useAuth()
+  const pathname = usePathname()
+  const router = useRouter()
+
+  // Dashboards render on the home route; from any other page, switching
+  // to the dashboard also navigates home.
+  function setView(v: 'public' | 'dashboard') {
+    setAuthView(v)
+    if (v === 'dashboard' && pathname !== '/') router.push('/')
+  }
 
   function openLogin() { setAuthMode('login'); setAuthOpen(true) }
   function openRegister() { setAuthMode('register'); setAuthOpen(true) }
@@ -62,27 +73,27 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <Link href="#home" className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Visit Bishoftu home">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
               <Waves className="h-5 w-5" />
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold text-foreground">Bishoftu Tourism</span>
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Lake City · Oromia</span>
+              <span className="font-display text-base font-semibold text-foreground">Visit Bishoftu</span>
+              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Ethiopia&apos;s Lake City</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main">
             {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
+              <Link key={l.href} href={l.href} className={`px-2.5 py-2 text-sm font-medium transition-colors hover:text-primary ${pathname === l.href ? 'text-primary' : 'text-foreground/80'}`}>
                 {l.label}
               </Link>
             ))}
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2">
             {user ? (
               <>
                 {/* Dashboard toggle */}
@@ -163,7 +174,7 @@ export function SiteHeader() {
           </div>
 
           {/* Mobile trigger */}
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" aria-label="Open menu">

@@ -1,44 +1,52 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Waves, MapPin, Sparkles, Search, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { MapPin, CalendarDays, Search, ChevronLeft, ChevronRight, ArrowDown, PlayCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { Skeleton } from '@/components/ui/skeleton'
+import { useLiveRooms } from '@/hooks/use-live-rooms'
 
-interface CityStats {
-  registeredHotels: number
-  totalRooms: number
-  availableRooms: number
-  currentGuests: number
-  cityOccupancy: number
-  source?: string
-}
-
-function formatStat(value: number, suffix: string = ''): string {
-  return value.toLocaleString() + suffix
-}
-
-// Default carousel images — used if API not configured
+// Default carousel images — used until /api/carousel-settings answers, or
+// if the tourism admin has not configured any.
 const DEFAULT_IMAGES = [
   'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80',
   'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=80',
   'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80',
 ]
 
+function isoDate(d: Date): string {
+  const z = new Date(d.getTime() - d.getTimezoneOffset() * 60_000)
+  return z.toISOString().slice(0, 10)
+}
+
+function addDays(iso: string, n: number): string {
+  const d = new Date(`${iso}T00:00:00`)
+  d.setDate(d.getDate() + n)
+  return isoDate(d)
+}
+
 export function HeroSection() {
-  const [stats, setStats] = useState<CityStats | null>(null)
-  const [loading, setLoading] = useState(true)
+  const router = useRouter()
   const [currentImage, setCurrentImage] = useState(0)
   const [carouselImages, setCarouselImages] = useState<string[]>(DEFAULT_IMAGES)
-  const [interval, setIntervalSec] = useState(5)
+  const [intervalSec, setIntervalSec] = useState(6)
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
 
+  const [today, setToday] = useState('')
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+
+  const { data: live } = useLiveRooms()
+
   useEffect(() => {
-    // Fetch carousel settings (images + interval) from API
+    // Dates are set on the client so server and client render the same markup.
+    const t = isoDate(new Date())
+    setToday(t)
+    setCheckIn(t)
+    setCheckOut(addDays(t, 2))
+
     fetch('/api/carousel-settings')
       .then((r) => r.json())
       .then((data) => {
@@ -47,203 +55,183 @@ export function HeroSection() {
         if (settings?.interval) setIntervalSec(settings.interval)
       })
       .catch(() => {})
-
-    // Fetch hotels for stats
-    fetch('/api/hotels')
-      .then((r) => r.json())
-      .then((data) => {
-        const hotels = data.hotels || []
-        const totalRooms = hotels.reduce((s: number, h: any) => s + h.totalRooms, 0)
-        const occupiedRooms = hotels.reduce((s: number, h: any) => s + h.occupiedRooms, 0)
-        setStats({
-          registeredHotels: hotels.length,
-          totalRooms,
-          availableRooms: totalRooms - occupiedRooms,
-          currentGuests: occupiedRooms,
-          cityOccupancy: totalRooms > 0 ? Math.round((occupiedRooms / totalRooms) * 1000) / 10 : 0,
-          source: data.source || 'static',
-        })
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false))
   }, [])
 
-  // Auto-advance carousel
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % carouselImages.length)
-    }, interval * 1000)
+    }, intervalSec * 1000)
     return () => clearInterval(timer)
-  }, [carouselImages, interval])
+  }, [carouselImages, intervalSec])
 
-  const goToSlide = (index: number) => {
-    setCurrentImage(((index % carouselImages.length) + carouselImages.length) % carouselImages.length)
-  }
+  const goToSlide = (i: number) =>
+    setCurrentImage(((i % carouselImages.length) + carouselImages.length) % carouselImages.length)
 
-  const nextSlide = () => goToSlide(currentImage + 1)
-  const prevSlide = () => goToSlide(currentImage - 1)
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX
-  }
-
-  const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) {
-      nextSlide()
-    } else if (touchEndX.current - touchStartX.current > 50) {
-      prevSlide()
+  function onSearch(e: React.FormEvent) {
+    e.preventDefault()
+    const q = new URLSearchParams()
+    if (checkIn && checkOut && checkOut > checkIn) {
+      q.set('checkIn', checkIn)
+      q.set('checkOut', checkOut)
     }
+    router.push(`/hotels${q.size ? `?${q}` : ''}`)
   }
-
-  const heroStats = stats
-    ? [
-        { value: formatStat(stats.registeredHotels), label: 'Registered Hotels' },
-        { value: formatStat(stats.totalRooms), label: 'Total Rooms' },
-        { value: formatStat(stats.currentGuests), label: 'Current Guests' },
-        { value: `${stats.cityOccupancy}%`, label: 'City Occupancy' },
-      ]
-    : []
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-slate-900"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
+      className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-slate-950 lg:min-h-[88vh]"
+      onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX }}
+      onTouchMove={(e) => { touchEndX.current = e.touches[0].clientX }}
+      onTouchEnd={() => {
+        const dx = touchStartX.current - touchEndX.current
+        if (dx > 50) goToSlide(currentImage + 1)
+        else if (dx < -50) goToSlide(currentImage - 1)
+      }}
+      aria-label="Welcome to Bishoftu"
     >
-      {/* Image carousel — full bleed, no overlay cover */}
-      <div className="absolute inset-0 z-0">
+      {/* Full-bleed imagery */}
+      <div className="absolute inset-0 -z-10">
         {carouselImages.map((img, i) => (
-          <div
-            key={i}
-            className="absolute inset-0 transition-opacity duration-700 ease-in-out"
-            style={{ opacity: i === currentImage ? 1 : 0 }}
-          >
-            <img
-              src={img}
-              alt={`Bishoftu scenery ${i + 1}`}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        ))}
-        {/* Minimal gradient only at bottom for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent" />
-      </div>
-
-      {/* Carousel arrows — left and right */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all"
-        aria-label="Previous image"
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all"
-        aria-label="Next image"
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
-
-      {/* Carousel dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-        {carouselImages.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goToSlide(i)}
-            className={`h-2 rounded-full transition-all ${
-              i === currentImage ? 'w-8 bg-white' : 'w-2 bg-white/40'
+          <img
+            key={`${img}-${i}`}
+            src={img}
+            alt=""
+            aria-hidden={i !== currentImage}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1500ms] ease-out ${
+              i === currentImage ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
             }`}
-            aria-label={`Go to image ${i + 1}`}
+            fetchPriority={i === 0 ? 'high' : 'low'}
           />
         ))}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 to-transparent" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
-        <div className="max-w-3xl text-white">
-          <Badge
-            variant="secondary"
-            className="mb-4 gap-1.5 bg-white/15 text-white border-white/20 backdrop-blur hover:bg-white/20"
+      {carouselImages.length > 1 && (
+        <>
+          <button
+            onClick={() => goToSlide(currentImage - 1)}
+            className="absolute left-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25 md:flex"
+            aria-label="Previous photo"
           >
-            <MapPin className="h-3.5 w-3.5" /> Bishoftu · Oromia, Ethiopia
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-            Bishoftu — Oromia&apos;s <span className="text-amber-300">Lake City</span>
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={() => goToSlide(currentImage + 1)}
+            className="absolute right-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25 md:flex"
+            aria-label="Next photo"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </>
+      )}
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-28 sm:px-6 lg:px-8 lg:pb-14">
+        <div className="max-w-3xl text-white">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] backdrop-blur">
+            <MapPin className="h-3.5 w-3.5" /> Bishoftu · Oromia · Ethiopia
+          </p>
+          <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            Ethiopia&apos;s <em className="font-normal text-amber-300">Lake City</em>
           </h1>
-          <p className="mt-3 text-lg sm:text-xl font-medium text-white/90">
-            Bishoftu City Tourism Management System
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+            Volcanic crater lakes, the great Irecha thanksgiving and lakeside resorts, all an hour from
+            Addis Ababa and Bole International Airport.
           </p>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg text-white/85 leading-relaxed">
-            A unified digital platform for Bishoftu City&apos;s tourism and hospitality ecosystem — connecting visitors, hotels, the Tourism Office, and authorized public services.
-          </p>
-
-          {/* Search bar */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-2xl">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search hotels, lakes, attractions…"
-                className="pl-10 h-12 bg-white/95 border-white/30 text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
-            <Button size="lg" className="h-12 gap-2 bg-amber-500 hover:bg-amber-600 text-white">
-              <Sparkles className="h-4 w-4" /> Search
-            </Button>
-          </div>
-
-          {/* CTAs */}
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <Button asChild size="lg" variant="secondary" className="gap-2">
-              <Link href="/virtual-bishoftu">
-                <Waves className="h-4 w-4" /> Explore Virtual Bishoftu
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="gap-2 rounded-full bg-amber-400 text-slate-950 hover:bg-amber-300">
+              <Link href="#discover">
+                Start exploring <ArrowDown className="h-4 w-4" />
               </Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="gap-2 border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              className="gap-2 rounded-full border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:text-white"
             >
-              <Link href="#hotels">
-                Find a Hotel <ArrowRight className="h-4 w-4" />
+              <Link href="/virtual-bishoftu">
+                <PlayCircle className="h-4 w-4" /> Take the virtual tour
               </Link>
             </Button>
           </div>
         </div>
 
-        {/* Stats strip — same data source as hotels section */}
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">
-          {loading || !stats ? (
-            <>
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="px-5 py-6 text-center bg-white/5">
-                  <Skeleton className="h-9 w-20 mx-auto bg-white/20" />
-                  <Skeleton className="h-3 w-28 mx-auto mt-2 bg-white/15" />
-                </div>
+        {/* Availability search — hands off to the hotels directory with dates */}
+        <form
+          onSubmit={onSearch}
+          className="mt-10 grid max-w-3xl gap-2 rounded-2xl bg-white p-2 shadow-2xl shadow-black/30 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]"
+          aria-label="Find available rooms"
+        >
+          <label className="flex flex-col rounded-xl px-4 py-2.5 transition hover:bg-slate-50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <CalendarDays className="h-3.5 w-3.5" /> Check-in
+            </span>
+            <input
+              type="date"
+              value={checkIn}
+              min={today}
+              onChange={(e) => {
+                setCheckIn(e.target.value)
+                if (checkOut <= e.target.value) setCheckOut(addDays(e.target.value, 1))
+              }}
+              className="mt-0.5 bg-transparent text-sm font-medium text-slate-900 outline-none"
+              required
+            />
+          </label>
+          <label className="flex flex-col rounded-xl px-4 py-2.5 transition hover:bg-slate-50">
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <CalendarDays className="h-3.5 w-3.5" /> Check-out
+            </span>
+            <input
+              type="date"
+              value={checkOut}
+              min={checkIn ? addDays(checkIn, 1) : today}
+              onChange={(e) => setCheckOut(e.target.value)}
+              className="mt-0.5 bg-transparent text-sm font-medium text-slate-900 outline-none"
+              required
+            />
+          </label>
+          <Button type="submit" size="lg" className="h-auto min-h-12 gap-2 rounded-xl px-7 text-base">
+            <Search className="h-4 w-4" /> Find rooms
+          </Button>
+        </form>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-white/80">
+          <Link href="#live-rooms" className="inline-flex items-center gap-2 hover:text-white">
+            <span className="relative flex h-2.5 w-2.5">
+              {live?.source === 'gms' && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              )}
+              <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${live?.source === 'gms' ? 'bg-emerald-400' : 'bg-white/50'}`} />
+            </span>
+            {live ? (
+              <span>
+                <strong className="font-semibold text-white tabular-nums">{live.totals.availableRooms.toLocaleString()}</strong> rooms free
+                across <strong className="font-semibold text-white">{live.totals.hotelsWithVacancy}</strong> hotels
+                {live.source === 'gms' ? ' right now' : ' (sample data)'}
+              </span>
+            ) : (
+              <span>Checking room availability across the city…</span>
+            )}
+          </Link>
+          {carouselImages.length > 1 && (
+            <div className="flex gap-1.5" role="tablist" aria-label="Photos">
+              {carouselImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goToSlide(i)}
+                  role="tab"
+                  aria-selected={i === currentImage}
+                  className={`h-1.5 rounded-full transition-all ${i === currentImage ? 'w-8 bg-white' : 'w-3 bg-white/40 hover:bg-white/70'}`}
+                  aria-label={`Show photo ${i + 1}`}
+                />
               ))}
-            </>
-          ) : (
-            heroStats.map((s) => (
-              <div key={s.label} className="px-5 py-6 text-center bg-white/5">
-                <p className="text-3xl sm:text-4xl font-bold text-white tabular-nums">{s.value}</p>
-                <p className="mt-1 text-xs sm:text-sm text-white/80">{s.label}</p>
-              </div>
-            ))
+            </div>
           )}
         </div>
-
-        {stats?.source === 'gms' && (
-          <p className="mt-3 text-center text-xs text-white/60">
-            Live data from Bishoftu GMS · refreshed on each visit
-          </p>
-        )}
       </div>
     </section>
   )

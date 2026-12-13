@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -8,27 +8,36 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Bishoftu City Tourism Management System",
+  title: {
+    default: "Visit Bishoftu — Official Tourism Site of Ethiopia's Lake City",
+    template: "%s · Visit Bishoftu",
+  },
   description:
-    "Unified digital platform for Bishoftu City's tourism and hospitality ecosystem — connecting visitors, hotels, the Tourism Office, and authorized public services. Powered by an AI Tourism Assistant.",
-  keywords: ["Bishoftu", "Debre Zeit", "Oromia", "Ethiopia", "Tourism", "Lakes", "Crater Lakes", "Irecha", "Resort"],
+    "Plan your trip to Bishoftu (Debre Zeit), Ethiopia: crater lakes, the Irecha festival, lakeside resorts and live hotel room availability from the city's accommodation system. 45 km from Addis Ababa.",
+  keywords: ["Bishoftu", "Debre Zeit", "Oromia", "Ethiopia", "Visit Bishoftu", "Crater Lakes", "Lake Hora", "Irecha", "Resorts", "Hotels near Addis Ababa"],
   authors: [{ name: "Bishoftu City Culture & Tourism Office" }],
   openGraph: {
-    title: "Bishoftu City Tourism Management System",
-    description: "Oromia's Lake City — official tourism, hotel, and hospitality platform.",
-    siteName: "Bishoftu Tourism",
+    title: "Visit Bishoftu — Ethiopia's Lake City",
+    description: "Crater lakes, culture and lakeside resorts, an hour from Addis Ababa. See live room availability and book direct with hotels.",
+    siteName: "Visit Bishoftu",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bishoftu Tourism",
-    description: "Oromia's Lake City — official tourism, hotel, and hospitality platform.",
+    title: "Visit Bishoftu — Ethiopia's Lake City",
+    description: "Crater lakes, culture and lakeside resorts, an hour from Addis Ababa.",
   },
 };
 
@@ -40,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />
