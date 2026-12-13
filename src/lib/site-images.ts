@@ -20,7 +20,7 @@ import { db } from '@/lib/db'
 
 const BLOB_PREFIX = 'site-images/'
 const DEFAULT_HERO = 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80'
-const DEFAULT_VIRTUAL = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80'
+const DEFAULT_VIRTUAL = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=1400'
 
 export const SITE_IMAGE_DEFAULTS: Record<string, { url: string; label: string }> = {
   hero_background: { url: DEFAULT_HERO, label: 'Home Screen — Hero Background' },

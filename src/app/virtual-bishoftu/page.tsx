@@ -52,7 +52,7 @@ const VIRTUAL_TOURS: VirtualTour[] = [
     name: 'Lake Hora',
     category: 'Cultural & Festival',
     description: 'The spiritual heart of the Oromo Irreecha thanksgiving festival. Grassy shores, calm waters, and deep cultural significance. Hosts 100,000+ visitors each September.',
-    image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=1200',
     tourUrl: 'https://www.google.com/maps/@8.7489,39.0276,15a,75y,180t/data=!3m1!1e3',
     highlights: ['Irreecha festival site', 'Oromo cultural heart', 'Grassy picnic shores', 'Guided cultural tours'],
     bestTime: 'Sep (Irreecha) or Oct–Mar',
@@ -106,14 +106,14 @@ const VIRTUAL_TOURS: VirtualTour[] = [
 
 const GALLERY_IMAGES = [
   { src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80', alt: 'Crater lake panorama', label: 'Lake Bishoftu — deepest crater' },
-  { src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80', alt: 'Lake Hora misty morning', label: 'Lake Hora — Irreecha grounds' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=800', alt: 'Lake Hora (Wikimedia Commons)', label: 'Lake Hora — Irreecha grounds' },
   { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', alt: 'Babiogaya turquoise water', label: 'Lake Babiogaya — twin crater' },
   { src: 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=800&q=80', alt: 'Cheleleka flamingos', label: 'Cheleleka Wetland — flamingos' },
   { src: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80', alt: 'Sodre hot springs steam', label: 'Sodre Hot Springs' },
   { src: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80', alt: 'Lakeside resort pool', label: 'Bishoftu Resort Lodge' },
   { src: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80', alt: 'Kuriftu Resort beach', label: 'Kuriftu Resort & Spa' },
   { src: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80', alt: 'Crater rim trail hike', label: 'Crater Rim Trail' },
-  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=800', alt: 'Irreecha festival celebrations (Wikimedia Commons)', label: 'Lake Hora — Irreecha festival' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=800', alt: 'Irreecha festival celebrations (Wikimedia Commons)', label: 'Irreecha festival' },
   { src: 'https://images.unsplash.com/photo-1545569310-f8c1c9d6e7b6?auto=format&fit=crop&w=800&q=80', alt: 'St. Gabriel Church', label: 'St. Gabriel Church' },
   { src: 'https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?auto=format&fit=crop&w=800&q=80', alt: 'Bishoftu street scene', label: 'Bishoftu City Center' },
 ]
@@ -386,6 +386,11 @@ export default function VirtualBishoftuPage() {
               </button>
             ))}
           </div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Photo credits: Lake Hora and Irreecha festival photos from{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Lake_Hora.JPG" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Wikimedia Commons</a>{' '}
+            (<a href="https://commons.wikimedia.org/wiki/File:Irreecha_Festival.jpg" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Irreecha</a>).
+          </p>
         </div>
       </section>
 
