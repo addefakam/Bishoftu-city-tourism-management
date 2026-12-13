@@ -6,7 +6,8 @@ import { Waves, Mountain, CalendarDays, ImageIcon, ArrowRight } from 'lucide-rea
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80'
+const DEFAULT_IMAGE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=1400'
+const DEFAULT_CREDIT = 'https://commons.wikimedia.org/wiki/File:Lake_Hora.JPG'
 
 const overviewStats = [
   { value: 9, label: 'Destinations' },
@@ -39,6 +40,11 @@ export function VirtualBishoftuSection() {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              {image === DEFAULT_IMAGE && (
+                <a href={DEFAULT_CREDIT} target="_blank" rel="noopener noreferrer" className="absolute right-3 top-3 rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white/80 backdrop-blur hover:text-white">
+                  Photo: Wikimedia Commons
+                </a>
+              )}
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3">
                 <div className="text-white">
                   <p className="text-xs uppercase tracking-wider text-white/80">Featured destination</p>

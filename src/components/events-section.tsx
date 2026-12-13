@@ -13,8 +13,8 @@ const CALENDAR = [
   { when: 'Jan 19', name: 'Timket', body: 'Epiphany processions in white, with music through the streets.' },
 ]
 
-const IRECHA_IMAGE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=1600'
-const IRECHA_CREDIT = 'https://commons.wikimedia.org/wiki/File:Irreecha_Festival.jpg'
+const IRECHA_IMAGE = 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=1600'
+const IRECHA_CREDIT = 'https://commons.wikimedia.org/wiki/File:Lake_Hora.JPG'
 
 export function EventsSection() {
   return (
@@ -22,7 +22,7 @@ export function EventsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid overflow-hidden rounded-[2rem] bg-amber-50 lg:grid-cols-2">
           <div className="relative min-h-[320px]">
-            <img src={IRECHA_IMAGE} alt="Irreecha festival celebrations" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img src={IRECHA_IMAGE} alt="Lake Hora, home of the Irreecha festival" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent lg:bg-gradient-to-r" />
             <a href={IRECHA_CREDIT} target="_blank" rel="noopener noreferrer" className="absolute bottom-3 left-3 rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white/80 backdrop-blur hover:text-white">
               Photo: Wikimedia Commons

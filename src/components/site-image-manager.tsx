@@ -26,7 +26,7 @@ const FIXED_IMAGES: Array<{ key: string; label: string; defaultUrl: string }> = 
   {
     key: 'virtual_bishoftu',
     label: 'Featured Destination — Lake Hora / "See Bishoftu Before You Arrive"',
-    defaultUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80',
+    defaultUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Hora.JPG?width=1400',
   },
 ]
 
