@@ -1,9 +1,15 @@
 // YouTube helpers shared by the public video section and the admin editor.
 
-/** Extracts the 11-character video id from any common YouTube URL form (or a bare id). */
+/** Pasted YouTube "Embed" code (<iframe src="…">) → its src URL; anything else unchanged. */
+export function fromEmbedCode(input: string): string {
+  const m = input.match(/<iframe[^>]*\ssrc=["']([^"']+)["']/i)
+  return m ? m[1].replace(/&amp;/g, '&') : input
+}
+
+/** Extracts the 11-character video id from any common YouTube URL form, embed code, or a bare id. */
 export function youtubeId(input: string | null | undefined): string | null {
   if (!input) return null
-  const s = input.trim()
+  const s = fromEmbedCode(input.trim())
   if (/^[\w-]{11}$/.test(s)) return s
   try {
     const url = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`)
@@ -26,8 +32,9 @@ export function youtubeId(input: string | null | undefined): string | null {
 /** Start time in seconds from ?t= / ?start= (e.g. "90", "1m30s"). */
 export function youtubeStart(input: string | null | undefined): number {
   if (!input) return 0
+  const raw = fromEmbedCode(input.trim())
   try {
-    const url = new URL(/^https?:\/\//i.test(input.trim()) ? input.trim() : `https://${input.trim()}`)
+    const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`)
     const t = url.searchParams.get('t') || url.searchParams.get('start')
     if (!t) return 0
     if (/^\d+$/.test(t)) return Number(t)

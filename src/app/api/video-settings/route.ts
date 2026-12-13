@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getVideoSettings, saveVideoSettings, VIDEO_DEFAULTS, type VideoSettings } from '@/lib/site-settings'
-import { youtubeId } from '@/lib/youtube'
+import { youtubeId, fromEmbedCode } from '@/lib/youtube'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,9 +25,16 @@ export async function PUT(req: Request) {
         return NextResponse.json({ error: `Field "${f}" must be a string` }, { status: 400 })
       }
     }
-    const url = (body.url ?? '').trim()
+    // Accept a link or YouTube's "Embed" code; store the plain link
+    const url = fromEmbedCode((body.url ?? '').trim())
     if (url && !youtubeId(url)) {
       return NextResponse.json({ error: 'That does not look like a YouTube video link.' }, { status: 400 })
+    }
+    if (url && (await embeddingBlocked(url))) {
+      return NextResponse.json(
+        { error: "This video's owner doesn't allow it to be played on other websites, so it would only open on YouTube. Please choose another video." },
+        { status: 400 }
+      )
     }
     const current = await getVideoSettings()
     const saved = await saveVideoSettings({
@@ -40,5 +47,24 @@ export async function PUT(req: Request) {
     const msg = err instanceof Error ? err.message : 'Unknown error'
     console.error('[video-settings] PUT error:', msg)
     return NextResponse.json({ error: msg }, { status: 500 })
+  }
+}
+
+/**
+ * YouTube's oEmbed endpoint answers 401/403 for videos whose owner has
+ * disabled embedding (those show "Watch on YouTube" instead of playing).
+ * Network errors are treated as "not blocked" so saving never depends on it.
+ */
+async function embeddingBlocked(url: string): Promise<boolean> {
+  const id = youtubeId(url)
+  if (!id) return false
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`,
+      { cache: 'no-store', signal: AbortSignal.timeout(5000) }
+    )
+    return res.status === 401 || res.status === 403
+  } catch {
+    return false
   }
 }

@@ -59,7 +59,7 @@ export function VideoManager() {
         <CardTitle className="flex items-center gap-2 text-lg">
           <Youtube className="h-5 w-5 text-rose-600" /> Homepage Video
         </CardTitle>
-        <CardDescription>Paste a YouTube link to show it in the &quot;Watch Bishoftu&quot; section. Leave it empty to hide the section.</CardDescription>
+        <CardDescription>Paste a YouTube link (or YouTube&apos;s Share → Embed code) to play it in the &quot;Watch Bishoftu&quot; section. Leave it empty to hide the section.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
@@ -67,7 +67,7 @@ export function VideoManager() {
         ) : (
           <>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium" htmlFor="video-url">YouTube link</label>
+              <label className="text-sm font-medium" htmlFor="video-url">YouTube link or embed code</label>
               <Input id="video-url" value={v.url} onChange={(e) => set('url', e.target.value)} placeholder="https://www.youtube.com/watch?v=…" />
               {invalid && <p className="text-xs text-destructive">That doesn&apos;t look like a YouTube video link.</p>}
             </div>
@@ -81,7 +81,14 @@ export function VideoManager() {
             </div>
             {id && (
               <div className="aspect-video max-w-md overflow-hidden rounded-xl border">
-                <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="Video preview" className="h-full w-full object-cover" />
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`}
+                  title="Video preview"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
               </div>
             )}
             <Button onClick={save} disabled={saving || invalid} className="gap-2">
