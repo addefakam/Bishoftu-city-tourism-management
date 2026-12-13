@@ -134,6 +134,11 @@ export function TourismAdminDashboard() {
         <p className="text-muted-foreground mt-1">Full platform oversight — {hotels.length} hotels, {users.length} registered users.</p>
       </div>
 
+      {/* Homepage YouTube video ("Watch Bishoftu") — kept near the top so it is easy to find */}
+      <div id="homepage-video" className="scroll-mt-20">
+        <VideoManager />
+      </div>
+
       {/* KPI grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
@@ -543,9 +548,6 @@ export function TourismAdminDashboard() {
 
       {/* GMS Integration Settings */}
       <GmsConnectionSettings />
-
-      {/* Homepage YouTube video ("Watch Bishoftu") */}
-      <VideoManager />
 
       {/* Site Image Management — replace hardcoded photos */}
       <SiteImageManager />
