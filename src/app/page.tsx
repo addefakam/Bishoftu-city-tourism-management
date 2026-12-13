@@ -3,6 +3,7 @@
 import { SiteHeader } from '@/components/site-header'
 import { HeroSection } from '@/components/hero-section'
 import { DiscoverSection } from '@/components/discover-section'
+import { VideoSection } from '@/components/video-section'
 import { FeaturedHotelsSection } from '@/components/featured-hotels'
 import { LiveRoomsSection } from '@/components/live-rooms-section'
 import { EventsSection } from '@/components/events-section'
@@ -32,6 +33,7 @@ export default function Home() {
           <>
             <HeroSection />
             <DiscoverSection />
+            <VideoSection />
             <FeaturedHotelsSection />
             <LiveRoomsSection />
             <EventsSection />
