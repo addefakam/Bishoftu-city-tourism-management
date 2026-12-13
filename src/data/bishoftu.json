@@ -195,11 +195,11 @@
     },
     {
       "id": "cmvyatfhp000gq1515rtsk3v7",
-      "name": "Ethiopian Air Force Museum",
-      "description": "Outdoor and indoor display of historic aircraft, engines, and aviation artifacts chronicling Ethiopia’s air force heritage, headquartered in Bishoftu.",
-      "category": "museum",
-      "subCity": "Air Force Base",
-      "imageUrl": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
+      "name": "Lake Hora & Irecha",
+      "description": "The sacred crater lake at the heart of Bishoftu. Each year at the end of the rains, the Oromo gather on its shore with fresh grass and flowers for Irecha, the great thanksgiving festival. The rest of the year it is a peaceful spot for a lakeside walk.",
+      "category": "festival",
+      "subCity": "Lake Hora",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=1600",
       "featured": true,
       "createdAt": "2026-11-01T20:44:41.774Z"
     },
