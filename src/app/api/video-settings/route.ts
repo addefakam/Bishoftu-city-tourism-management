@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getVideoSettings, saveVideoSettings, VIDEO_DEFAULTS, type VideoSettings } from '@/lib/site-settings'
-import { youtubeId } from '@/lib/youtube'
+import { youtubeId, fromEmbedCode } from '@/lib/youtube'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,7 +25,8 @@ export async function PUT(req: Request) {
         return NextResponse.json({ error: `Field "${f}" must be a string` }, { status: 400 })
       }
     }
-    const url = (body.url ?? '').trim()
+    // Accept a link or YouTube's "Embed" code; store the plain link
+    const url = fromEmbedCode((body.url ?? '').trim())
     if (url && !youtubeId(url)) {
       return NextResponse.json({ error: 'That does not look like a YouTube video link.' }, { status: 400 })
     }
