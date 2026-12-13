@@ -113,7 +113,7 @@ const GALLERY_IMAGES = [
   { src: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80', alt: 'Lakeside resort pool', label: 'Bishoftu Resort Lodge' },
   { src: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80', alt: 'Kuriftu Resort beach', label: 'Kuriftu Resort & Spa' },
   { src: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80', alt: 'Crater rim trail hike', label: 'Crater Rim Trail' },
-  { src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80', alt: 'Air force museum aircraft', label: 'Ethiopian Air Force Museum' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irreecha_Festival.jpg?width=800', alt: 'Irecha festival celebrations (Wikimedia Commons)', label: 'Lake Hora — Irecha festival' },
   { src: 'https://images.unsplash.com/photo-1545569310-f8c1c9d6e7b6?auto=format&fit=crop&w=800&q=80', alt: 'St. Gabriel Church', label: 'St. Gabriel Church' },
   { src: 'https://images.unsplash.com/photo-1531971589569-0d9370cbe1e5?auto=format&fit=crop&w=800&q=80', alt: 'Bishoftu street scene', label: 'Bishoftu City Center' },
 ]
@@ -177,7 +177,7 @@ const TRAVEL_GUIDE = [
   {
     icon: Clock,
     title: 'Suggested Itinerary',
-    content: 'Day 1: Arrive, check into a lakeside resort, sunset at Lake Babiogaya. Day 2: Morning bird-watching at Cheleleka, afternoon kayaking at Lake Kuriftu. Day 3: Crater Rim Trail hike, Air Force Museum, Irecha site at Lake Hora.',
+    content: 'Day 1: Arrive, check into a lakeside resort, sunset at Lake Babiogaya. Day 2: Morning bird-watching at Cheleleka, afternoon kayaking at Lake Kuriftu. Day 3: Crater Rim Trail hike, then a lakeshore walk at Lake Hora, home of the Irecha festival.',
   },
   {
     icon: Coffee,
@@ -279,7 +279,7 @@ export default function VirtualBishoftuPage() {
             Seven Crater Lakes. One Unforgettable City.
           </h2>
           <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            Just 47 km from Addis Ababa, Bishoftu (formerly Debre Zeit) is Ethiopia&apos;s most accessible lake resort destination. Born from volcanic eruptions thousands of years ago, its seven crater lakes — Bishoftu, Hora, Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake — each have their own character, color, and story.
+            Just 47 km from Addis Ababa, Bishoftu is Ethiopia&apos;s most accessible lake resort destination. Born from volcanic eruptions thousands of years ago, its seven crater lakes — Bishoftu, Hora, Babiogaya, Kuriftu, Kilole, Meskel, and Green Lake — each have their own character, color, and story.
           </p>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
             Whether you come for the Irecha thanksgiving festival, the bird-watching at Cheleleka Wetland, a weekend at a lakeside resort, or a hike along the crater rim trail, this virtual tour is your first step. Explore the lakes, feel the culture, and plan your visit — all from your screen.

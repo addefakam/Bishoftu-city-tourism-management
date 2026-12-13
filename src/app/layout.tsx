@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · Visit Bishoftu",
   },
   description:
-    "Plan your trip to Bishoftu (Debre Zeit), Ethiopia: crater lakes, the Irecha festival, lakeside resorts and live hotel room availability from the city's accommodation system. 45 km from Addis Ababa.",
+    "Plan your trip to Bishoftu, Ethiopia: crater lakes, the Irecha festival, lakeside resorts and live hotel room availability from the city's accommodation system. 45 km from Addis Ababa.",
   keywords: ["Bishoftu", "Debre Zeit", "Oromia", "Ethiopia", "Visit Bishoftu", "Crater Lakes", "Lake Hora", "Irecha", "Resorts", "Hotels near Addis Ababa"],
   authors: [{ name: "Bishoftu City Culture & Tourism Office" }],
   openGraph: {

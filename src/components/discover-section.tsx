@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Waves, Bird, Droplets, Sparkles, Plane, Mountain } from 'lucide-react'
+import { ArrowUpRight, Waves, Bird, Droplets, Sparkles, Footprints, Mountain } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Attraction } from '@/lib/types'
 
@@ -12,6 +12,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   hot_spring: 'Hot spring',
   museum: 'Museum',
   church: 'Heritage',
+  festival: 'Culture & festival',
   viewpoint: 'Viewpoint',
   park: 'Park',
 }
@@ -28,7 +29,7 @@ const EXPERIENCES = [
   { icon: Bird, title: 'Birdwatching', body: 'Flamingos, pelicans and migrants at Cheleleka Wetland.' },
   { icon: Droplets, title: 'Hot springs & spas', body: 'Geothermal pools at Sodre and resort spas.' },
   { icon: Sparkles, title: 'Oromo culture', body: 'Music, crafts, coffee ceremony and the Irecha festival.' },
-  { icon: Plane, title: 'Aviation heritage', body: 'The home of the Ethiopian Air Force and its museum.' },
+  { icon: Footprints, title: 'Lake Hora walks', body: 'Stroll the shore of the sacred lake where Irecha is held.' },
   { icon: Mountain, title: 'Crater-rim hikes', body: 'Half-day walks with views across the Rift Valley.' },
 ]
 
@@ -42,7 +43,8 @@ export function DiscoverSection() {
       .then((r) => r.json())
       .then((data) => {
         const list: Attraction[] = data.attractions || []
-        setAttractions([...list.filter((a) => a.featured), ...list.filter((a) => !a.featured)].slice(0, 5))
+        const rank = (a: Attraction) => (a.category === 'festival' ? 0 : a.featured ? 1 : 2)
+        setAttractions([...list].sort((a, b) => rank(a) - rank(b)).slice(0, 5))
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -65,7 +67,7 @@ export function DiscoverSection() {
               Seven lakes, one easy escape
             </h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Bishoftu (also known as Debre Zeit) sits on a ring of volcanic crater lakes at the edge of the
+              Bishoftu sits on a ring of volcanic crater lakes at the edge of the
               Great Rift Valley. Come for a lakeside weekend, stay for the birdlife, hot springs and Oromo culture.
             </p>
           </div>
@@ -102,6 +104,16 @@ export function DiscoverSection() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  {img(a)?.includes('wikimedia.org') && (
+                    <a
+                      href={img(a)!.replace(/Special:FilePath\/([^?]+).*/, 'File:$1')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute right-3 top-3 rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white/80 backdrop-blur hover:text-white"
+                    >
+                      Photo: Wikimedia Commons
+                    </a>
+                  )}
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                     <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider backdrop-blur">
                       {CATEGORY_LABELS[a.category] ?? a.category}

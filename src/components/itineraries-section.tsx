@@ -12,7 +12,7 @@ const ITINERARIES = [
   {
     length: '2 days',
     title: 'Lakeside weekend',
-    stops: ['Check in to a lakeside resort', 'Crater-rim walk and spa afternoon', 'Early birdwatching at Cheleleka', 'Air Force Museum on the way home'],
+    stops: ['Check in to a lakeside resort', 'Crater-rim walk and spa afternoon', 'Early birdwatching at Cheleleka', 'Lakeshore walk at Lake Hora on the way home'],
   },
   {
     length: '3+ days',
