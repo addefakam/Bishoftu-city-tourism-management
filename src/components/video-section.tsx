@@ -8,7 +8,7 @@ import { youtubeId, youtubeStart } from '@/lib/youtube'
  * "Watch Bishoftu" — an embedded YouTube video on the homepage.
  * The YouTube player (privacy-enhanced youtube-nocookie.com) is embedded
  * in the page, so visitors press play and watch here without leaving the site.
- * Hidden entirely until a video link is set in the tourism admin dashboard.
+ * Shows the built-in Bishoftu video (DEFAULT_VIDEO_URL) unless the admin picks another.
  */
 export function VideoSection() {
   const [video, setVideo] = useState<VideoSettings>(VIDEO_DEFAULTS)

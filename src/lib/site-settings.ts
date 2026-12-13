@@ -125,8 +125,13 @@ export interface VideoSettings {
 
 // Set url here to ship a default video that does not depend on the
 // database (useful on serverless hosts where SQLite writes don't persist).
+// Built-in homepage video, embedded and played on the site with no admin
+// step needed. "Magaalaa Bishooftuu — Bishoftu City, the center of Culture
+// and Tourism". Change this link to show a different YouTube video.
+export const DEFAULT_VIDEO_URL = 'https://www.youtube.com/watch?v=jI0jCCeEiAs'
+
 export const VIDEO_DEFAULTS: VideoSettings = {
-  url: '',
+  url: DEFAULT_VIDEO_URL,
   title: 'See Bishoftu in motion',
   caption: 'Crater lakes, Irreecha at Lake Hora and lakeside life — a few minutes in Ethiopia\'s Lake City.',
 }
